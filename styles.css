@@ -1,0 +1,93 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: black;
+  background-color: white;
+}
+
+main {
+  padding: 1rem;
+}
+
+h1 {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+
+.card {
+  background: #3df319;
+  min-width: 200px;
+  border: 2px solid #1f6e0f;
+  border-radius: 8px;
+  padding: 8px;
+  margin: 8px;
+}
+
+.card .picture {
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 8px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.card .name {
+  text-align: center;
+  font-size: 200%;
+  font-weight: bold;
+}
+
+.card .attributes > div {
+  position: relative;
+  background-color: #d2f6cb;
+  padding: 2px 4px;
+}
+
+.card .attributes > div:nth-child(2n) {
+  background-color: #98db8a;
+}
+
+.card .value {
+  position: absolute;
+  right: 4px;
+  top: 0;
+}
+
+.card {
+  transition: transform 1s ease-in-out;
+  perspective: 100px;
+  perspective-origin: 150% 150%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  box-shadow: 4px 4px #ccc;
+}
+
+.card .backside {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  background-color: orangered;
+  border: 2px solid red;
+  border-radius: 8px;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  box-shadow: 4px 4px #ccc;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
